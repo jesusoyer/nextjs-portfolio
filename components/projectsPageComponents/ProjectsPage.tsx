@@ -27,7 +27,18 @@ export default function ProjectsPage() {
   year: "2026",
   featured: true,
   comingSoon: false,
-},
+}, {
+      id: 5,
+      title: "HSHG",
+      description: "Home Sweet Home Grooming — Small Business Website SRedesigned the website for a local Austin dog grooming business on GoDaddy Website Builder. I restructured the pages and navigation, improved local SEO with optimized page titles, meta descriptions, and consistent business listings, and handled the site and business verification process. I also added a Google Reviews widget to build trust with new customers. Ongoing updates are planned as the business grows.",
+      image: "/images/projects/hshg_image.png",
+      tags: ["Go Daddy"],
+      liveLink: "https://homesweethomegrooming.com/",
+      githubLink: "",
+      year: "2026",
+      featured: false,
+      comingSoon: false,
+    },
     {
       id: 2,
       title: "Templify",
@@ -62,26 +73,7 @@ export default function ProjectsPage() {
       featured: false,
       comingSoon: false,
     },
-    {
-  id: 5,
-  title: "Coming Soon",
-  description: "New project currently in development.",
-  image: "/images/projects/coming-soon.png",
-  tags: ["TBD"],
-  year: "2026",
-  featured: false,
-  comingSoon: true,
-},
-{
-  id: 6,
-  title: "Coming Soon",
-  description: "New project currently in development.",
-  image: "/images/projects/coming-soon.png",
-  tags: ["TBD"],
-  year: "2026",
-  featured: false,
-  comingSoon: true,
-},
+
   ];
 
   return (

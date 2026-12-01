@@ -13,6 +13,15 @@ type Project = {
 };
 
 const projects: Project[] = [
+  
+   {
+    category: "Business",
+    year: "2026",
+    title: "Home Sweet Home Grooming",
+    description: "Home Sweet Home Grooming — Small Business Website Redesigned the website for a local Austin dog grooming business on GoDaddy Website Builder. I restructured the pages and navigation, improved local SEO with optimized page titles, meta descriptions, and consistent business listings, and handled the site and business verification process. I also added a Google Reviews widget to build trust with new customers. Ongoing updates are planned as the business grows.",
+    href: "/projects",
+    image: "/images/projects/hshg_image.png",
+  },
   {
     category: "Web Development",
     year: "2026",
@@ -31,14 +40,7 @@ const projects: Project[] = [
     image: "/images/projects/trucVietRevamp.png",
     external: true,
   },
-  {
-    category: "Community Platform",
-    year: "2023",
-    title: "Hispanic Hackers",
-    description: "Amplifying underrepresented voices in tech.",
-    href: "/projects",
-    image: "/images/projects/hispanicHackers.png",
-  },
+ 
 ];
 
 const HomepageProjects = () => {
