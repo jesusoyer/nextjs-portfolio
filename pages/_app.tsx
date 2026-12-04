@@ -4,6 +4,7 @@ import '@/styles/globals.css';
 import { AppProps } from 'next/app';
 import Navigation from '../components/Navigation'; // Import the global navbar
 import Footer from '@/components/Footer'; // Import the footer
+import Elara from "@/components/elara/Elara";
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
@@ -13,6 +14,7 @@ function MyApp({ Component, pageProps }: AppProps) {
 
       {/* Render the page component */}
       <Component {...pageProps} />
+      <Elara />
 
       {/* Include the Footer */}
       <Footer />

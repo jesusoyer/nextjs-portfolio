@@ -1,0 +1,23 @@
+{
+  "name": "portfolio-chat-lambda",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@aws-sdk/client-dynamodb": "^3.1184.0",
+    "openai": "^7.69.0"
+  },
+  "devDependencies": {
+    "@types/archiver": "^8.0.0",
+    "@types/aws-lambda": "^8.10.164",
+    "@types/node": "^26.6.11",
+    "archiver": "^8.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
