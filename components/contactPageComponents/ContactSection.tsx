@@ -146,7 +146,7 @@ const ContactSection = () => {
                     <div className="text-sm text-cream/40 mb-2">Resume</div>
                    
                     <Link
-                      href="http://jesus-oyervides-cloud-resume.s3-website.us-east-2.amazonaws.com/"
+                      href="https://resume.jesoyer.com/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-cream/70 hover:text-burgundy-light transition-colors text-sm block"

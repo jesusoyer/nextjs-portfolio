@@ -390,3 +390,16 @@ GoDaddy Website Builder, Google Reviews widget, and Google business tools for ve
 **Result and status:**
 The site is live at homesweethomegrooming.com with cleaner navigation, real content, stronger local SEO, and customer reviews on display. [Add any results you can confirm, such as new inquiries or better search visibility.] It's an ongoing project, and more updates are planned as her business grows. The project showed me that much of the job is troubleshooting access, permissions, and verification, and that good web work starts with what the client actually needs.
 
+## Pages on this website Elara can take visitors to
+- /  (Home page: Jesus's introduction and highlights)
+- /projects  (All of Jesus's projects, including the Cloud Resume Challenge, Clerk's Corner and Templify)
+- /off-the-clock  (Jesus's personal side: hobbies and stories)
+- /off-the-clock/kpop-stans-who-read  (Article about Jesus's book club and K-Pop dance, with a link to join the group)
+
+## Links Elara may share
+- Clerk's Corner (free browser tools for court clerks): PASTE-CLERKS-CORNER-ADDRESS-HERE
+- Cloud Resume Challenge (Jesus's AWS cloud resume site): PASTE-CLOUD-RESUME-ADDRESS-HERE
+- Templify (clipboard template manager): PASTE-TEMPLIFY-ADDRESS-HERE
+- Jesus's GitHub: https://github.com/jesusoyer
+- Jesus's LinkedIn: https://www.linkedin.com/in/jesus-oyervides-jr
+- Jesus's portfolio: https://jesoyer.com

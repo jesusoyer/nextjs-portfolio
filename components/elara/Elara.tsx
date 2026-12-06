@@ -1,4 +1,4 @@
-import { FormEvent, KeyboardEvent, PointerEvent, useCallback, useEffect, useRef, useState } from "react";
+import { FormEvent, KeyboardEvent, PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { chatEnabled, maxChars, useChat } from "@/components/chat/useChat";
 
@@ -62,27 +62,107 @@ function writeStore(kind: "local" | "session", key: string, value: string) {
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
+/* ---------- links in Elara's replies ---------- */
+/* She may write [label](url). Only the hosts below (and site-relative paths) become clickable. */
+const ALLOWED_HOSTS = [
+  "jesoyer.com",
+  "www.jesoyer.com",
+  "github.com",
+  // add your Clerk's Corner host and your Cloud Resume (S3) host here, e.g. "clerkscorner.com"
+];
+
+/* Pages on your site she can take visitors to. Add every real page here. */
+const ROUTES = ["/", "/projects", "/off-the-clock"];
+const ROUTE_PREFIXES = ["/off-the-clock/"]; // e.g. article pages like /off-the-clock/some-article
+
+const isSitePage = (path: string) => {
+  const clean = path.split(/[?#]/)[0];
+  return ROUTES.includes(clean) || ROUTE_PREFIXES.some((pre) => clean.startsWith(pre) && clean.length > pre.length);
+};
+
+type Seg = { text: string; href?: string };
+
+function safeHref(raw: string): string | null {
+  if (raw.startsWith("/") && !raw.startsWith("//")) return isSitePage(raw) ? raw : null;
+  try {
+    const u = new URL(raw);
+    if ((u.protocol === "https:" || u.protocol === "http:") && ALLOWED_HOSTS.includes(u.hostname)) return u.toString();
+  } catch {
+    /* not a valid URL */
+  }
+  return null;
+}
+
+function parseSegments(text: string): Seg[] {
+  const out: Seg[] = [];
+  const re = /\[([^\]]{1,80})\]\(([^)\s]{1,300})\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push({ text: text.slice(last, m.index) });
+    const href = safeHref(m[2]);
+    out.push(href ? { text: m[1], href } : { text: m[1] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ text: text.slice(last) });
+  return out;
+}
+
+function RichText({ segs, limit, onNavigate }: { segs: Seg[]; limit?: number; onNavigate: (href: string) => void }) {
+  let left = limit ?? Infinity;
+  return (
+    <>
+      {segs.map((s, i) => {
+        if (left <= 0) return null;
+        const t = s.text.slice(0, left);
+        left -= t.length;
+        return s.href ? (
+          <a
+            key={i}
+            href={s.href}
+            target={s.href.startsWith("/") ? undefined : "_blank"}
+            rel="noopener noreferrer"
+            className="elara-a"
+            onClick={(e) => {
+              if (s.href && s.href.startsWith("/")) {
+                e.preventDefault();
+                onNavigate(s.href);
+              }
+            }}
+          >
+            {t}
+          </a>
+        ) : (
+          <span key={i}>{t}</span>
+        );
+      })}
+    </>
+  );
+}
+
 /* Reveals text a few characters at a time, like she's talking. */
-function Typewriter({ text, onDone, onTick }: { text: string; onDone: () => void; onTick: () => void }) {
-  const [n, setN] = useState(prefersReducedMotion() ? text.length : 0);
+function Typewriter({ text, onDone, onTick, onNavigate }: { text: string; onDone: () => void; onTick: () => void; onNavigate: (href: string) => void }) {
+  const segs = useMemo(() => parseSegments(text), [text]);
+  const total = useMemo(() => segs.reduce((a, s) => a + s.text.length, 0), [segs]);
+  const [n, setN] = useState(prefersReducedMotion() ? total : 0);
   const doneRef = useRef(onDone);
   const tickRef = useRef(onTick);
   doneRef.current = onDone;
   tickRef.current = onTick;
 
   useEffect(() => {
-    if (n >= text.length) {
+    if (n >= total) {
       doneRef.current();
       return;
     }
     const id = window.setTimeout(() => {
-      setN((v) => Math.min(text.length, v + 2));
+      setN((v) => Math.min(total, v + 2));
       tickRef.current();
     }, 22);
     return () => window.clearTimeout(id);
-  }, [n, text]);
+  }, [n, total]);
 
-  return <>{text.slice(0, n)}</>;
+  return <RichText segs={segs} limit={n} onNavigate={onNavigate} />;
 }
 
 const Grip = () => (
@@ -375,6 +455,13 @@ export default function Elara() {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
   };
 
+  /* take the visitor to a page on the site; Elara stays with them */
+  const go = (href: string) => {
+    router.push(href);
+    if (window.innerWidth < 520) setOpen(false); // don't cover the page on phones
+    showBurst("cheer", 1500);
+  };
+
   const hide = () => {
     setHidden(true);
     setOpen(false);
@@ -501,7 +588,9 @@ export default function Elara() {
               {messages.map((m, i) => (
                 <div key={i} className={`elara-msg ${m.role === "user" ? "elara-me" : "elara-bot"}`}>
                   {m.role === "assistant" && i === typingIdx ? (
-                    <Typewriter text={m.content} onDone={finishTyping} onTick={scrollDown} />
+                    <Typewriter text={m.content} onDone={finishTyping} onTick={scrollDown} onNavigate={go} />
+                  ) : m.role === "assistant" ? (
+                    <RichText segs={parseSegments(m.content)} onNavigate={go} />
                   ) : (
                     m.content
                   )}
@@ -639,6 +728,8 @@ export default function Elara() {
         .elara-msg { max-width: 86%; padding: 8px 11px; border-radius: 14px; font-size: 14px; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; }
         .elara-bot { align-self: flex-start; background: #302b27; border: 1px solid #3f3933; }
         .elara-me { align-self: flex-end; background: #e8751a; color: #1b1816; }
+        .elara-a { color: #f0a05c; text-decoration: underline; font-weight: 600; }
+        .elara-a:hover { color: #ffc48a; }
         .elara-chips { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
         .elara-chips button { background: transparent; border: 1px solid #e8751a; color: #f0a05c; border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
         .elara-chips button:hover { background: rgba(232,117,26,.15); }
