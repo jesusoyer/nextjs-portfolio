@@ -31,15 +31,23 @@ export const allowedOrigins = [
   "https://jesoyer.com",
   "https://www.jesoyer.com",
   "http://localhost:3000",
-  "https://resume.jesoyer.com"
+  "https://resume.jesoyer.com",
 ];
 
 export const emailTable = process.env.EMAIL_TABLE ?? "chat-emails";
 
 // ---- Canned replies ---------------------------------------------------------
+// These are what a visitor sees when something stops a normal answer.
+// Each one says WHY, so nobody is left guessing.
 export const replies = {
+  // The question was off-topic or looked like an attempt to change her instructions.
   offTopic: `I'm here to talk about ${OWNER_NAME}'s career, projects, skills and experience. What would you like to know about his work?`,
-  fallback: `I don't have a reliable answer to that. For anything beyond what's on this site, the best route is to contact ${OWNER_NAME} directly through the contact page.`,
+
+  // Every draft failed the fact-check, so she won't guess.
+  fallback: `I couldn't confirm an accurate answer to that from what I know about ${OWNER_NAME}, and I'd rather not guess. Every answer I give is checked against his real background first. Try rephrasing, or ask about his projects, experience or skills. You can also contact him directly.`,
+
   tooLong: "That message is a bit long. Could you shorten it and try again?",
-  busy: "I'm having trouble right now. Please try again in a moment.",
+
+  // Something went wrong on the AI side, or lots of people are chatting at once.
+  busy: "I'm having trouble answering right now, possibly because a lot of people are chatting with me. Please try again in a minute.",
 };
