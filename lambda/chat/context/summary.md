@@ -145,6 +145,21 @@ Jesus considers himself an intellectually curious, creative, multidisciplinary p
 Website: https://jesoyer.com
 
 The portfolio is a central place for Jesus's professional experience, technical projects, personal interests, and ongoing development. Visitors can explore software development projects, Clerk's Corner, the Cloud Resume Challenge, volunteer web development projects, blog articles, book recommendations, his resume, and the AI assistant Elara. It is meant to show not only what he can build but also who he is and what he hopes to accomplish.
+## Courses completed
+From Fear of Formulas to Excel Confidence: My Learning Journey
+Jesus Oyervides Jr.
+February 8, 2026
+Growing up, I always believed you had to be a math whiz or a numbers prodigy to understand Microsoft Excel. Because of my fear of numbers, I often avoided it altogether. The endless cells, complicated formulas, and intimidating spreadsheets seemed to follow me like a ghoul in the night.
+However, that perception began to change during my most recent professional role. I frequently encountered workbooks that lacked organization, efficiency, and thoughtful design. It made me wonder whether others, like myself, had simply never explored Excel's full potential.
+Naturally, my curiosity got the better of me, and I decided to take matters into my own hands. I was going to learn Microsoft Excel, and I'm glad I did!
+Finding the right course wasn't easy. After researching several options, I came across Microsoft Excel – Excel from Beginner to Advanced 2026 by Kyle Pew on Udemy. Looking back, it turned out to be an excellent choice.
+What surprised me most was how much my background in JavaScript and front-end web development helped me understand Excel. My familiarity with JavaScript functions, methods, and programming logic made Excel formulas feel surprisingly intuitive. Meanwhile, my experience designing user interfaces translated naturally into creating organized, visually appealing, and user-friendly workbooks.
+Learning tools like VLOOKUP and PivotTables completely changed how I approach organizing, analyzing, and presenting data. Discovering Visual Basic for Applications (VBA) opened my eyes to another level of automation, showing me how repetitive tasks could be streamlined through programming.
+One of the most exciting aspects of this journey is realizing how much more there is to explore. I plan to expand my programming knowledge by learning Python, and knowing that Excel supports Python integration makes me even more excited about the possibilities.
+A major reason I enjoyed this course was Kyle Pew's teaching style. He has a remarkable ability to break down complex Excel concepts into lessons that are easy to understand, follow, and practice. Rather than simply demonstrating features, he provides opportunities to apply what you've learned, making the experience both approachable and rewarding.
+What began as an effort to overcome my fear of spreadsheets became an opportunity to connect my technical background with an entirely new set of skills.
+If you're just beginning your Excel journey, or you're an experienced user looking to refresh and expand your knowledge, I highly recommend this course.
+As for me, those once-terrifying cells and formulas don't seem so frightening anymore. In fact, I'm looking forward to seeing what I can build with them next.
 
 ## Pages on this website Elara can take visitors to
 - /  (Home page: Jesus's introduction and highlights)
