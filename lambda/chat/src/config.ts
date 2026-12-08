@@ -31,6 +31,7 @@ export const allowedOrigins = [
   "https://jesoyer.com",
   "https://www.jesoyer.com",
   "http://localhost:3000",
+  "https://resume.jesoyer.com"
 ];
 
 export const emailTable = process.env.EMAIL_TABLE ?? "chat-emails";
