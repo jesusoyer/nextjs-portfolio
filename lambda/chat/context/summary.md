@@ -36,12 +36,18 @@ Although the role was not traditionally technical, he looked for opportunities t
 This experience shaped his philosophy: innovation does not require a technical job title. Understanding a problem, taking initiative, and having the curiosity to build a solution can create meaningful improvements.
 
 ### Austin Police Department: Internal Affairs Administrative Senior
-In November 2026, Jesus joined the Austin Police Department as an Internal Affairs Administrative Senior. He sees this role as the next chapter of his public service career while he continues developing his expertise in software development, cloud computing, artificial intelligence, and automation. His long-term objective is to combine his government and legal experience with his technical skills to build technology that addresses meaningful operational challenges.
+In December 2026, Jesus joined the Austin Police Department as an Internal Affairs Administrative Senior, his next chapter in public service. He supports the division's daily operations: he serves as the front-line contact for the unit, creates and maintains case records in Axon Standards, runs data-integrity checks across case management systems, and compiles statistics and reports for command staff. Within his first weeks, he built an Excel computer asset inventory and lookup system to track department-issued equipment, and a Power Automate workflow that uses AI to turn rough notes into formatted documentation. Alongside this work, he continues developing his skills in software development, cloud computing, artificial intelligence, and automation. His long-term goal is to combine his government and legal experience with these technical skills to build tools that solve real operational problems.
 
 ## Projects and accomplishments
 
 ### AI-powered government chatbot
 Jesus developed an AI-powered chatbot that attracted interest across multiple areas of county government. The project reflects his interest in using artificial intelligence to make information more accessible and to support government employees.
+
+### Computer asset inventory and lookup system
+Jesus built an Excel-based computer asset inventory and lookup system for the Austin Police Department's Internal Affairs Division. The tool uses XLOOKUP, structured tables, data validation, and dynamic dropdowns so staff can track department-issued computers, vehicles, and other inventory issued to staff. The project reflects his habit of spotting manual processes in his workplace and building practical tools to make them faster and more reliable.
+
+### AI note-organizing workflow
+Jesus built a Power Automate workflow for his work in the Austin Police Department's Internal Affairs Division. It uses an AI prompt action to turn rough notes into a formatted Word document and automatically builds a glossary of unit terminology. He built it to work around the limits of the AI tools available to him at work, and it reflects his interest in using AI and automation to speed up learning and keep documentation consistent.
 
 ### Document generation system
 He built a document generation system that simplifies repetitive document preparation. It is now used daily by division leadership, which shows how independently developed software can meet practical needs inside a government environment.
